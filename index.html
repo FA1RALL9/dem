@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная</title>
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .welcome { text-align: center; }
+    .welcome h1 { margin-bottom: 0.5rem; }
+    .welcome p { color: var(--muted); margin: 0 0 1.5rem; }
+    .welcome .actions { display: flex; flex-direction: column; gap: 0.75rem; }
+    .welcome .actions a {
+      display: block;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      text-align: center;
+    }
+    .welcome .actions .outline {
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .welcome .actions .outline:hover { background: rgba(59, 130, 246, 0.08); }
+    #logout-btn {
+      margin-top: 0.5rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      width: 100%;
+    }
+    #logout-btn:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="auth-card welcome">
+    <div id="guest-view" hidden>
+      <h1>Добро пожаловать</h1>
+      <p>Войдите или зарегистрируйтесь, чтобы продолжить</p>
+      <div class="actions">
+        <a href="login.html" class="btn-primary">Войти</a>
+        <a href="register.html" class="outline">Регистрация</a>
+      </div>
+    </div>
+
+    <div id="user-view" hidden>
+      <h1>Привет, <span id="user-name"></span>!</h1>
+      <p id="user-email"></p>
+      <button type="button" id="logout-btn">Выйти</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import { getSession, clearSession } from "./js/auth.js";
+
+    const guestView = document.getElementById("guest-view");
+    const userView = document.getElementById("user-view");
+    const session = getSession();
+
+    if (session) {
+      document.getElementById("user-name").textContent = session.name;
+      document.getElementById("user-email").textContent = session.email;
+      userView.hidden = false;
+    } else {
+      guestView.hidden = false;
+    }
+
+    document.getElementById("logout-btn")?.addEventListener("click", () => {
+      clearSession();
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
